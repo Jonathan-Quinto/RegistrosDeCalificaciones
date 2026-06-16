@@ -1,15 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="16dp">
-    <TextView android:text="Historial de Calificaciones" android:textSize="20sp" android:textStyle="bold"
-        android:gravity="center" android:layout_marginBottom="16dp"
-        android:layout_width="match_parent" android:layout_height="wrap_content"/>
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:layout_marginBottom="12dp">
-        <TextView android:id="@+id/tvHistorial" android:text="" android:textSize="13sp"
-            android:fontFamily="monospace" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F0F2F5">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E88E5"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="Historial de Calificaciones"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:elevation="4dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:id="@+id/llHistorialContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <!-- Los registros se añadirán aquí dinámicamente -->
+            <TextView
+                android:id="@+id/tvEmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginTop="50dp"
+                android:text="Cargando historial..."
+                android:textColor="#757575"
+                android:textSize="16sp" />
+        </LinearLayout>
     </ScrollView>
-    <Button android:id="@+id/btnRegresar" android:text="← Regresar al menú" android:backgroundTint="#9E9E9E"
-        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnRegresar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:backgroundTint="#607D8B"
+        android:drawableStart="@drawable/ic_back"
+        android:drawablePadding="8dp"
+        android:padding="12dp"
+        android:text="Regresar al menú"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false" />
+
 </LinearLayout>

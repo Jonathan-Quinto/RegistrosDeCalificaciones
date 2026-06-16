@@ -38,6 +38,25 @@ class ConfiguracionActivity : AppCompatActivity() {
             etNombre.text.clear(); etCarrera.text.clear(); etGrupo.text.clear()
             swNotif.isChecked = false
         }
+        findViewById<Button>(R.id.btnBorrarTodo).setOnClickListener {
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("¿Borrar todos los datos?")
+                .setMessage("Se eliminarán los datos del estudiante y TODO el historial de calificaciones. Esta acción no se puede deshacer.")
+                .setPositiveButton("Sí, borrar todo") { _, _ ->
+                    // Borrar SharedPreferences
+                    prefs.edit().clear().apply()
+                    // Borrar Archivo de Historial
+                    deleteFile("historial_calificaciones.txt")
+                    
+                    // Limpiar UI
+                    etNombre.text.clear(); etCarrera.text.clear(); etGrupo.text.clear()
+                    swNotif.isChecked = false
+                    
+                    Toast.makeText(this, "Todo ha sido eliminado", Toast.LENGTH_LONG).show()
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
+        }
         findViewById<Button>(R.id.btnRegresar).setOnClickListener { finish() }
     }
 }
